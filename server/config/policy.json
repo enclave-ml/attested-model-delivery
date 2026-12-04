@@ -1,0 +1,5 @@
+{
+  "approved_vms": [],
+  "require_secure_vm": true,
+  "allow_trailing_empty_sequence": true
+}

@@ -1,0 +1,29 @@
+# Package definition for the delivery server.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-delivery-server"
+version = "0.1.0"
+description = "Serves an encrypted model and releases its key to attested TEEs"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "cryptography>=42",
+    "model-delivery",  # ../protocol/python, installed first
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# avf_attestation is a submodule folder, not an installed package.
+pythonpath = ["avf-attestation"]

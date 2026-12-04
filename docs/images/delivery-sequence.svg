@@ -1,0 +1,45 @@
+<!-- The delivery protocol between owner, host and TEE. Shown in docs/protocol.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 796" width="760" height="796" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+  <title>The delivery protocol between owner, host and TEE</title>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+  <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+  <line x1="40.0" y1="64" x2="40.0" y2="776" stroke="#d1d9e0" stroke-width="1.5"/>
+  <rect x="10.0" y="20" width="170" height="44" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="95.0" y="46.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">Owner (server)</text>
+  <line x1="380.0" y1="64" x2="380.0" y2="776" stroke="#d1d9e0" stroke-width="1.5"/>
+  <rect x="295.0" y="20" width="170" height="44" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="380.0" y="46.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">Host (app)</text>
+  <line x1="720.0" y1="64" x2="720.0" y2="776" stroke="#d1d9e0" stroke-width="1.5"/>
+  <rect x="580.0" y="20" width="170" height="44" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="665.0" y="46.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">TEE (payload)</text>
+  <path d="M44.0,90 L376.0,90" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="210.0" y="77.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">signed manifest, ciphertext</text>
+  <rect x="265.0" y="120" width="230" height="30" rx="4" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="380.0" y="139.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">stores both: they are public</text>
+  <path d="M376.0,186 L44.0,186" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="210.0" y="173.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">request a session</text>
+  <path d="M44.0,226 L376.0,226" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="210.0" y="213.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">nonce N</text>
+  <path d="M384.0,266 L716.0,266" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="550.0" y="253.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">N</text>
+  <rect x="520.0" y="296" width="230" height="48" rx="4" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="635.0" y="315.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">new key pair (e_priv, e_pub)</text>
+  <text x="635.0" y="333.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">C = SHA-256(N || e_pub)</text>
+  <path d="M716.0,380 L384.0,380" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="550.0" y="367.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">evidence over C, e_pub</text>
+  <path d="M376.0,420 L44.0,420" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="210.0" y="407.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">evidence, e_pub</text>
+  <rect x="10.0" y="450" width="230" height="30" rx="4" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="125.0" y="469.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">verify the evidence and C</text>
+  <path d="M44.0,516 L376.0,516" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="210.0" y="503.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">key release, sealed to e_pub</text>
+  <path d="M384.0,556 L716.0,556" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="550.0" y="543.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">manifest, release</text>
+  <rect x="520.0" y="586" width="230" height="48" rx="4" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="635.0" y="605.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">verify both with the owner key,</text>
+  <text x="635.0" y="623.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">open the content key</text>
+  <path d="M384.0,670 L716.0,670" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="550.0" y="657.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">encrypted segments</text>
+  <rect x="520.0" y="700" width="230" height="30" rx="4" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
+  <text x="635.0" y="719.2" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="middle">decrypt, check size and hash</text>
+</svg>

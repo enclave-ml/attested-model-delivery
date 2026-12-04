@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permissions the library needs; they are merged into the app's manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Privileged. On a development device: adb shell pm grant <package> android.permission.MANAGE_VIRTUAL_MACHINE -->
+    <uses-permission android:name="android.permission.MANAGE_VIRTUAL_MACHINE" />
+    <!-- Downloads the encrypted model and relays the attestation. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

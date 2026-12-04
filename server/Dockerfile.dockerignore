@@ -1,0 +1,8 @@
+# Read by docker for server/Dockerfile. Only protocol/python and server/ go into the image.
+*
+!protocol/python
+!server
+**/__pycache__
+**/*.egg-info
+server/tests
+server/avf-attestation/tests

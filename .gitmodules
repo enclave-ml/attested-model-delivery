@@ -1,0 +1,6 @@
+[submodule "vm/third_party/llama.cpp"]
+	path = vm/third_party/llama.cpp
+	url = https://github.com/ggml-org/llama.cpp.git
+[submodule "server/avf-attestation"]
+	path = server/avf-attestation
+	url = https://github.com/enclave-ml/avf-attestation

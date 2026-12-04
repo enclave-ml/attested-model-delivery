@@ -1,0 +1,20 @@
+# Build outputs
+target/
+build/
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Secrets, models and generated data
+ca/out/
+models/
+model-package/
+.env
+
+# macOS
+.DS_Store

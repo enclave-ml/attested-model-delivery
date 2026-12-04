@@ -1,0 +1,42 @@
+# Packages a model and serves it to attested VMs. See server/README.md.
+services:
+  # Packages MODEL_FILE, a file in models/, as MODEL_ID version MODEL_VERSION,
+  # unless the package folder already holds it. See server/README.md.
+  package:
+    build: { context: .., dockerfile: server/Dockerfile }
+    image: model-delivery-server
+    working_dir: / # so models/… is the mounted models folder
+    command: [python, -m, model_delivery, package, "${MODEL_FILE:-}", /package,
+              --model-id, "${MODEL_ID:-}", --version, "${MODEL_VERSION:-1}",
+              --signing-key, /certs/model_signing.key]
+    user: "0:0"
+    volumes:
+      - ../ca/out:/certs:ro
+      - ../models:/models:ro
+      - ${MODEL_PACKAGE:-../model-package}:/package
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  server:
+    image: model-delivery-server
+    depends_on:
+      package: { condition: service_completed_successfully }
+    ports:
+      - "${SERVER_IP:-127.0.0.1}:8443:8443"
+    volumes:
+      - ../ca/out:/certs:ro
+      - ./config:/config:ro
+      - ${MODEL_PACKAGE:-../model-package}:/package:ro
+    environment:
+      DELIVERY_TLS_CERT: /certs/server.crt
+      DELIVERY_TLS_KEY: /certs/server.key
+      DELIVERY_SIGNING_KEY: /certs/model_signing.key
+      DELIVERY_PACKAGE: /package
+      DELIVERY_AVF_ROOTS: /certs/google_root_ca.pem
+      DELIVERY_POLICY: /config/policy.json
+      DELIVERY_DEBUG_ERRORS: ${DEBUG_ERRORS:-0}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

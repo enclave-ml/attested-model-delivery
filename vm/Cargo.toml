@@ -1,0 +1,27 @@
+# The protected VM payload: attestation, model delivery and llama.cpp inference.
+[package]
+name = "pvm-payload"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+ciborium = "0.2"
+libc = "0.2"
+model-delivery = { path = "../protocol/rust" }
+p256 = { version = "0.13", features = ["pem", "pkcs8"] }
+serde = { version = "1", features = ["derive"] }
+serde_bytes = "0.11"
+sha2 = "0.10"
+
+[target.'cfg(target_os = "android")'.dependencies]
+vsock = "0.5"
+
+[dev-dependencies]
+p256 = { version = "0.13", features = ["ecdsa"] }
+rand_core = { version = "0.6", features = ["getrandom"] }

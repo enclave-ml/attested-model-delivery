@@ -1,0 +1,31 @@
+<!-- The four parts and how they connect. Shown in docs/architecture.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+  <title>Architecture: server, app and pvm library, payload in a protected VM, delivery formats</title>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+  <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+  <rect x="20" y="20" width="220" height="190" rx="12" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="32" y="40.5" font-size="13" font-weight="600" fill="#59636e" text-anchor="start">Model owner</text>
+  <rect x="45" y="60" width="170" height="64" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="130.0" y="82.9" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">server/</text>
+  <text x="130.0" y="105.5" font-size="13" font-weight="normal" fill="#59636e" text-anchor="middle">releases the key</text>
+  <rect x="290" y="20" width="590" height="190" rx="12" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="302" y="40.5" font-size="13" font-weight="600" fill="#59636e" text-anchor="start">Phone</text>
+  <rect x="315" y="60" width="220" height="64" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="425.0" y="82.9" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">app + android/</text>
+  <text x="425.0" y="105.5" font-size="13" font-weight="normal" fill="#59636e" text-anchor="middle">downloads and relays</text>
+  <rect x="585" y="45" width="275" height="145" rx="12" fill="none" stroke="#d1d9e0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="597" y="65.5" font-size="13" font-weight="600" fill="#59636e" text-anchor="start">Protected VM</text>
+  <rect x="610" y="75" width="225" height="84" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="722.5" y="97.9" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">vm/</text>
+  <text x="722.5" y="121.5" font-size="13" font-weight="normal" fill="#59636e" text-anchor="middle">attests, decrypts,</text>
+  <text x="722.5" y="139.6" font-size="13" font-weight="normal" fill="#59636e" text-anchor="middle">runs llama.cpp</text>
+  <rect x="45" y="225" width="170" height="60" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="130.0" y="247.9" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">protocol/</text>
+  <text x="130.0" y="268.6" font-size="13" font-weight="normal" fill="#59636e" text-anchor="middle">formats, Rust and Python</text>
+  <path d="M130,224 L130,127" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#head)"/>
+  <text x="140.0" y="179.7" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">packages the model</text>
+  <path d="M219,92 L311,92" fill="none" stroke="#1f2328" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="265.0" y="79.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">HTTPS</text>
+  <path d="M539,110 L606,110" fill="none" stroke="#1f2328" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="572.5" y="97.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">vsock</text>
+</svg>

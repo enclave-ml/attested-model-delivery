@@ -1,0 +1,20 @@
+<!-- The delivery server, and the phone with the app and the protected VM. Shown in README.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 130" width="800" height="130" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+  <title>The delivery server talks to the app on the phone; the app talks to the protected VM on the same phone</title>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+  <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+  <rect x="20" y="45" width="160" height="60" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="100.0" y="79.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">Delivery server</text>
+  <rect x="350" y="12" width="430" height="106" rx="12" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="364" y="32" font-size="12" font-weight="bold" fill="#59636e">Phone</text>
+  <rect x="370" y="45" width="130" height="60" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="435.0" y="79.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">App</text>
+  <rect x="620" y="45" width="140" height="60" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="690.0" y="70.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">Protected VM</text>
+  <text x="690.0" y="88.9" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="middle">llama.cpp</text>
+  <path d="M184,75 L366,75" fill="none" stroke="#1f2328" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="275.0" y="44.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">HTTPS: model, nonce,</text>
+  <text x="275.0" y="62.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">evidence, key release</text>
+  <path d="M504,75 L616,75" fill="none" stroke="#1f2328" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="560.0" y="62.2" font-size="12" font-weight="normal" fill="#59636e" text-anchor="middle">vsock</text>
+</svg>
